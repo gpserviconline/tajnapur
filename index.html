@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ग्रामपंचायत कार्यालय ताजनापूर | ता. शेवगाव, जि. अहिल्यानगर</title>
-    <!-- Tailwind CSS CDN -->
+    <title>ग्रामपंचायत ताजनापूर | ता. शेवगाव, जि. अहिल्यानगर</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,473 +16,535 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        marathi: ['"Noto Sans Devanagari"', 'sans-serif'],
-                    },
+                    fontFamily: { marathi: ['"Noto Sans Devanagari"', 'sans-serif'] },
                     colors: {
-                        gpGreen: '#166534',      /* गडद हिरवा (महाराष्ट्र शासन थीम) */
-                        gpGreenLight: '#22c55e', /* फिकट हिरवा */
-                        gpSaffron: '#ea580c',    /* केशरी / भगवा */
-                        gpGold: '#f59e0b',       /* गोल्डन / पिवळा */
+                        gpGreen: '#14532d',
+                        gpSaffron: '#ea580c',
+                        gpGold: '#f59e0b',
+                        gpBlue: '#1e3a8a',
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Noto Sans Devanagari', sans-serif;
-            background-color: #f8fafc;
+        body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f1f5f9; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-ticker { display: inline-block; white-space: nowrap; animation: ticker 35s linear infinite; }
+        .ticker-wrap:hover .animate-ticker { animation-play-state: paused; }
+        .hero-bg {
+            background: linear-gradient(135deg, #14532d 0%, #166534 45%, #c2410c 100%);
         }
-        @keyframes ticker {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-        .animate-ticker {
-            display: inline-block;
-            white-space: nowrap;
-            animation: ticker 30s linear infinite;
-        }
-        .ticker-container:hover .animate-ticker {
-            animation-play-state: paused;
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, rgba(20, 83, 45, 0.94) 0%, rgba(22, 101, 52, 0.86) 55%, rgba(234, 88, 12, 0.82) 100%);
-        }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.18); }
     </style>
 </head>
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- ==================== 1. टॉप पट्टी (Top Bar) ==================== -->
-    <div class="bg-gpGreen text-white text-xs sm:text-sm py-1.5 border-b-2 border-gpGold">
+    <!-- ==================== 1. टॉप लाईव्ह बार (दिनांक, वेळ व अभ्यागत संख्या) ==================== -->
+    <div class="bg-gpGreen text-white text-xs sm:text-sm py-2 border-b-2 border-gpGold">
         <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <span><i class="fa-solid fa-landmark text-gpGold ml-1"></i> महाराष्ट्र शासन | ग्रामविकास विभाग</span>
-                <span class="hidden sm:inline text-green-300">|</span>
-                <span class="hidden sm:inline">LGD कोड: <strong>168712</strong></span>
+            <div class="flex items-center gap-3">
+                <span><i class="fa-solid fa-landmark text-gpGold mr-1"></i> महाराष्ट्र शासन | ग्रामविकास विभाग</span>
+                <span class="hidden md:inline text-green-300">|</span>
+                <span class="hidden md:inline">पिनकोड: <strong>414502</strong></span>
             </div>
-            <div class="flex items-center space-x-4 space-x-reverse">
-                <span><i class="fa-regular fa-clock text-gpGold ml-1"></i> कार्यालयीन वेळ: सकाळी ०९:४५ ते सायं. ०५:४५</span>
+            <div class="flex flex-wrap items-center gap-4">
+                <span id="live-datetime" class="bg-white/15 px-2.5 py-0.5 rounded-full font-medium">
+                    <i class="fa-regular fa-clock text-gpGold mr-1"></i> वेळ लोड होत आहे...
+                </span>
+                <span class="bg-gpSaffron px-2.5 py-0.5 rounded-full font-bold">
+                    <i class="fa-solid fa-eye mr-1"></i> अभ्यागत: <span id="visitor-count">1248</span>
+                </span>
             </div>
         </div>
     </div>
 
-    <!-- ==================== हेडर व नेव्हिगेशन बार ==================== -->
+    <!-- ==================== 2. मुख्य हेडर व नेव्हिगेशन ==================== -->
     <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-3">
-            <div class="flex justify-between items-center">
-                <!-- लोगो व शीर्षक -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-gpGreen to-emerald-700 text-white flex items-center justify-center shadow-lg border-2 border-gpGold shrink-0">
-                        <i class="fa-solid fa-building-columns text-xl sm:text-2xl text-gpGold"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-lg sm:text-2xl font-extrabold text-gpGreen leading-tight group-hover:text-gpSaffron transition-colors">
-                            ग्रामपंचायत कार्यालय ताजनापूर
-                        </h1>
-                        <p class="text-xs sm:text-sm font-semibold text-gpSaffron">
-                            ता. शेवगाव, जि. अहिल्यानगर
-                        </p>
-                    </div>
-                </a>
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-gpGreen to-emerald-600 text-gpGold flex items-center justify-center shadow-lg border-2 border-gpGold shrink-0">
+                    <i class="fa-solid fa-building-columns text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-extrabold text-gpGreen leading-tight">ग्रामपंचायत कार्यालय ताजनापूर</h1>
+                    <p class="text-xs sm:text-sm font-bold text-gpSaffron">ता. शेवगाव, जि. अहिल्यानगर | LGD: 168712</p>
+                </div>
+            </a>
 
-                <!-- मोबाईल मेनू बटन -->
-                <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-gpGreen hover:bg-green-50 border border-green-200 focus:outline-none" aria-label="मेनू उघडा">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
+            <!-- मोबाईल मेनू बटन -->
+            <button id="mobile-btn" class="xl:hidden p-2 rounded-lg text-gpGreen border border-green-200 hover:bg-green-50">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
 
-                <!-- डेस्कटॉप नेव्हिगेशन मेनू -->
-                <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-700">
-                    <a href="#home" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">मुख्य पृष्ठ</a>
-                    <a href="#general-info" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">सर्वसाधारण माहिती</a>
-                    <a href="#team" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">पदाधिकारी</a>
-                    <a href="#egramswaraj" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">जमा-खर्च</a>
-                    <a href="#rti" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">माहिती अधिकार</a>
-                    <a href="#charter" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">नागरिकांची सनद</a>
-                    <a href="#services" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">दाखले</a>
-                    <a href="#gallery" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">फोटो गॅलरी</a>
-                    <a href="#contact" class="px-4 py-2 rounded-lg bg-gpSaffron text-white hover:bg-orange-700 shadow-sm transition mr-1">संपर्क</a>
-                </nav>
-            </div>
+            <!-- डेस्कटॉप मेनू -->
+            <nav class="hidden xl:flex items-center gap-1 text-sm font-bold text-slate-700">
+                <a href="#census" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">जनगणना</a>
+                <a href="#location" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">स्थान व पाणी</a>
+                <a href="#team" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">कार्यकारी मंडळ</a>
+                <a href="#education" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">शाळा व निधी</a>
+                <a href="#portals" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">पोर्टल्स</a>
+                <a href="#rti-charter" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">RTI व सनद</a>
+                <a href="#health" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">आरोग्य</a>
+                <a href="#gallery" class="px-2.5 py-2 rounded-lg hover:bg-green-50 hover:text-gpGreen transition">गॅलरी</a>
+                <a href="#contact" class="px-3.5 py-2 rounded-lg bg-gpSaffron text-white hover:bg-orange-700 shadow transition mr-1">संपर्क</a>
+            </nav>
         </div>
 
-        <!-- मोबाईल ड्रॉपडाउन मेनू -->
-        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 shadow-lg">
-            <div class="px-4 py-3 space-y-1 text-sm font-semibold flex flex-col">
-                <a href="#home" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50 text-gpGreen">मुख्य पृष्ठ</a>
-                <a href="#general-info" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">सर्वसाधारण माहिती</a>
-                <a href="#team" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">पदाधिकारी व कर्मचारी</a>
-                <a href="#egramswaraj" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">ई-ग्रामस्वराज जमा-खर्च</a>
-                <a href="#rti" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">माहिती अधिकार कायदा (RTI)</a>
-                <a href="#charter" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">नागरिकांची सनद</a>
-                <a href="#schemes" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">योजना व विकासकामे</a>
-                <a href="#services" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">ऑनलाइन सेवा / दाखले</a>
-                <a href="#gallery" class="mobile-link px-3 py-2 rounded-lg hover:bg-green-50">फोटो गॅलरी</a>
-                <a href="#contact" class="mobile-link px-3 py-2 rounded-lg bg-gpSaffron text-white text-center mt-2">संपर्क साधा</a>
-            </div>
+        <!-- मोबाईल ड्रॉपडाउन -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 shadow-lg px-4 py-3 flex flex-col gap-1 text-sm font-bold">
+            <a href="#census" class="m-link py-2 px-3 rounded hover:bg-green-50">२०११ जनगणना व कामाची रूपरेषा</a>
+            <a href="#location" class="m-link py-2 px-3 rounded hover:bg-green-50">स्थान, अंतर व पाणी प्रकल्प</a>
+            <a href="#team" class="m-link py-2 px-3 rounded hover:bg-green-50">ग्रामपंचायत कार्यकारी मंडळ</a>
+            <a href="#education" class="m-link py-2 px-3 rounded hover:bg-green-50">जमीन, शाळा, अंगणवाडी व निधी</a>
+            <a href="#portals" class="m-link py-2 px-3 rounded hover:bg-green-50">कर वसुली व शासकीय पोर्टल्स</a>
+            <a href="#rti-charter" class="m-link py-2 px-3 rounded hover:bg-green-50">माहिती अधिकार व नागरिकांची सनद</a>
+            <a href="#health" class="m-link py-2 px-3 rounded hover:bg-green-50">आयुष्मान भारत व उपकेंद्र बोडखे</a>
+            <a href="#gallery" class="m-link py-2 px-3 rounded hover:bg-green-50">विकासकामांची फोटो गॅलरी</a>
+            <a href="#contact" class="m-link py-2 px-3 rounded bg-gpSaffron text-white text-center mt-1">संपर्क साधा</a>
         </div>
     </header>
 
-    <!-- ==================== 2. ताज्या सूचना पट्टी ==================== -->
-    <div id="notices" class="bg-orange-50 border-b border-orange-200 flex items-center overflow-hidden">
-        <div class="bg-gpSaffron text-white text-xs sm:text-sm font-bold px-3 sm:px-5 py-2.5 shrink-0 z-10 flex items-center gap-2 shadow-sm">
-            <i class="fa-solid fa-bullhorn animate-bounce"></i>
-            <span>ताज्या सूचना</span>
+    <!-- ==================== 3. स्क्रोलिंग सूचना पट्टी ==================== -->
+    <div class="bg-amber-50 border-b border-amber-200 flex items-center overflow-hidden">
+        <div class="bg-gpSaffron text-white text-xs sm:text-sm font-bold px-4 py-2 shrink-0 flex items-center gap-2 shadow">
+            <i class="fa-solid fa-bullhorn animate-bounce"></i> ताज्या घडामोडी
         </div>
-        <div class="ticker-container overflow-hidden w-full py-2.5">
-            <div class="animate-ticker text-xs sm:text-sm font-semibold text-slate-800 space-x-8">
-                <span>📢 आगामी ग्रामसभा दिनांक २६ जानेवारी रोजी सकाळी १०:०० वाजता ग्रामपंचायत कार्यालयात आयोजित केली आहे.</span>
-                <span>🏠 प्रधानमंत्री आवास योजना (घरकुल) लाभार्थी यादी ग्रामपंचायत सूचना फलकावर प्रसिद्ध केली आहे.</span>
-                <span>💧 गावकऱ्यांना नम्र आवाहन: घरपट्टी व पाणीपट्टीचा भरणा वेळेत करून ग्रामविकासाला सहकार्य करावे.</span>
-                <span>🧹 स्वच्छ भारत मिशन अंतर्गत गावात सार्वजनिक ठिकाणी ओला व सुका कचराकुंड्या बसवण्यात आल्या आहेत.</span>
+        <div class="ticker-wrap overflow-hidden w-full py-2">
+            <div class="animate-ticker text-xs sm:text-sm font-bold text-slate-800 space-x-10">
+                <span>💧 ताजनापूर पाणी प्रकल्प: २५ गावांसाठी मंजूर ३.८ टीएमसी पाणी व टप्पा ३ कामाबाबत शेतकरी व ग्रामस्थांची मागणी सुरू.</span>
+                <span>🏡 घरपट्टी व पाणीपट्टी: पाणीपट्टी ₹१,२०० प्रति वर्ष — वेळेत कर भरून ग्रामविकासाला सहकार्य करा.</span>
+                <span>🏥 आरोग्य विभाग उपकेंद्र बोडखे अंतर्गत आयुष्मान भारत कार्ड नोंदणी सुरू आहे.</span>
+                <span>🧹 स्वच्छ भारत मिशन अंतर्गत गावात सार्वजनिक ठिकाणी ओला व सुका कचराकुंड्या बसवल्या आहेत.</span>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 3. हीरो सेक्शन ==================== -->
-    <section id="home" class="relative hero-gradient text-white py-14 sm:py-22 lg:py-24 overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none">
-            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <circle cx="85" cy="20" r="25" fill="white"></circle>
-                <circle cx="15" cy="85" r="30" fill="white"></circle>
-            </svg>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 text-center">
-            <span class="inline-block bg-white/15 backdrop-blur-sm border border-white/30 text-amber-200 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5">
-                <i class="fa-solid fa-award mr-1"></i> डिजिटल व पारदर्शक ग्रामपंचायत उपक्रम
+    <!-- ==================== 4. हीरो सेक्शन ==================== -->
+    <section id="home" class="hero-bg text-white py-14 sm:py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <span class="inline-block bg-white/20 border border-white/30 text-amber-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-star mr-1"></i> डिजिटल ग्रामपंचायत पोर्टल • पिनकोड 414502
             </span>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 drop-shadow-md">
-                ग्रामपंचायत कार्यालय ताजनापूर
-            </h2>
-            <p class="text-lg sm:text-2xl font-medium text-amber-100 mb-3">
-                ता. शेवगाव, जि. अहिल्यानगर (महाराष्ट्र) - ४१४५०२
+            <h2 class="text-3xl sm:text-5xl font-extrabold mb-3 drop-shadow">ग्रामपंचायत ताजनापूर</h2>
+            <p class="text-base sm:text-xl text-amber-100 font-medium mb-6 max-w-3xl mx-auto">
+                शेवगावपासून १२ किमी • अहिल्यानगरपासून पूर्वेस ७२ किमी • एकूण भौगोलिक क्षेत्र ५६०.८९ हेक्टर
             </p>
-            <p class="max-w-2xl mx-auto text-sm sm:text-lg text-green-50 font-normal mb-8 leading-relaxed">
-                "स्वच्छ, सुंदर व समृद्ध ताजनापूर ग्रामपंचायत" — पारदर्शक कारभार, लोकाभिमुख सेवा आणि शाश्वत ग्रामविकासासाठी कटिबद्ध.
-            </p>
-            <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
-                <a href="#egramswaraj" class="px-5 py-3 rounded-xl bg-gpGold hover:bg-amber-400 text-slate-900 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-chart-pie"></i> ई-ग्रामस्वराज जमा-खर्च
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="https://egramswaraj.gov.in/" target="_blank" class="px-5 py-3 rounded-xl bg-gpGold hover:bg-amber-400 text-slate-900 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> ई-ग्रामस्वराज जमा-खर्च
                 </a>
-                <a href="#charter" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-scroll"></i> नागरिकांची सनद
+                <a href="https://bhulekh.mahabhumi.gov.in" target="_blank" class="px-5 py-3 rounded-xl bg-white text-gpGreen hover:bg-green-50 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-contract"></i> ७/१२ व महाभूलेख
                 </a>
-                <a href="#rti" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-scale-balanced"></i> माहिती अधिकार (RTI)
+                <a href="https://maps.google.com/?q=19.4188,75.2187" target="_blank" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot"></i> Google Maps स्थान
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 4. ग्रामपंचायत सर्वसाधारण माहिती व आकडेवारी ==================== -->
-    <section id="general-info" class="py-16 bg-white">
+    <!-- ==================== 5. २०११ जनगणना व कामाची रूपरेषा ==================== -->
+    <section id="census" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">गावाचा परिचय</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">ग्रामपंचायत सर्वसाधारण माहिती</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mb-5"></div>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    ताजनापूर हे अहिल्यानगर जिल्ह्यातील शेवगाव तालुक्यातील एक प्रगतिशील आणि सांस्कृतिक वारसा असलेले गाव आहे. ग्रामपंचायतीच्या माध्यमातून रस्ते, पाणीपुरवठा, स्वच्छता, शिक्षण, आरोग्य आणि डिजिटल सेवांचा स्तर उंचावण्यासाठी सातत्याने प्रयत्न केले जात आहेत.
-                </p>
+            <div class="text-center mb-10">
+                <span class="text-gpSaffron font-bold text-sm uppercase">२०११ जनगणना आकडेवारी</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1">मुख्य माहिती व कामाची रूपरेषा</h3>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mt-3"></div>
             </div>
 
-            <!-- आकडेवारी कार्ड्स -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
-                <div class="bg-green-50 border border-green-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-gpGreen text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-users"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-gpGreen">१०७५+</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">एकूण लोकसंख्या</div>
+            <!-- हायलाईट कार्ड्स -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <div class="bg-green-50 border border-green-200 rounded-2xl p-5 text-center card-hover">
+                    <div class="text-3xl font-extrabold text-gpGreen">१,०७५</div>
+                    <div class="text-sm font-bold text-slate-700 mt-1">एकूण लोकसंख्या</div>
+                    <div class="text-xs text-slate-500">पुरुष: ५४१ | स्त्री: ५३४</div>
                 </div>
-                <div class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-gpSaffron text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-map"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-gpSaffron">२४९ हेक्टर</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">एकूण क्षेत्रफळ</div>
+                <div class="bg-orange-50 border border-orange-200 rounded-2xl p-5 text-center card-hover">
+                    <div class="text-3xl font-extrabold text-gpSaffron">२४१</div>
+                    <div class="text-sm font-bold text-slate-700 mt-1">एकूण कुटुंबे (घरे)</div>
+                    <div class="text-xs text-slate-500">लिंग गुणोत्तर: ९८७ / १०००</div>
                 </div>
-                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-amber-500 text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-school"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-amber-600">जि.प. शाळा</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">प्राथमिक शिक्षण</div>
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center card-hover">
+                    <div class="text-3xl font-extrabold text-gpBlue">७६.३२%</div>
+                    <div class="text-sm font-bold text-slate-700 mt-1">साक्षरता दर</div>
+                    <div class="text-xs text-slate-500">पुरुष: ८६.४१% | स्त्री: ६६.५२%</div>
                 </div>
-                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-children"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-blue-700">अंगणवाडी</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">पोषण व पूर्वप्राथमिक</div>
-                </div>
-                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-droplet"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-emerald-700">पाणीपुरवठा</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">नियमित नळ योजना</div>
-                </div>
-                <div class="bg-purple-50 border border-purple-100 rounded-2xl p-4 text-center hover:shadow-md transition">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-purple-600 text-white flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-road"></i></div>
-                    <div class="text-lg sm:text-xl font-extrabold text-purple-700">रस्ते व वीज</div>
-                    <div class="text-xs font-medium text-slate-600 mt-0.5">सिमेंट रस्ते व दिवे</div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center card-hover">
+                    <div class="text-3xl font-extrabold text-amber-600">५४३</div>
+                    <div class="text-sm font-bold text-slate-700 mt-1">एकूण कामगार</div>
+                    <div class="text-xs text-slate-500">मुख्य: ४५८ | किरकोळ: ८५</div>
                 </div>
             </div>
 
-            <!-- सर्वसाधारण माहिती तक्ता -->
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <div class="bg-gpGreen text-white px-6 py-3 font-bold text-base sm:text-lg flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-gpGold"></i> गावाची प्रशासकीय व मूलभूत माहिती
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
-                        <tbody class="divide-y divide-slate-200">
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 w-1/3 bg-slate-100/70">ग्रामपंचायतीचे नाव</th>
-                                <td class="py-3 px-5 text-slate-800">ग्रामपंचायत ताजनापूर</td>
-                            </tr>
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 bg-slate-100/70">तालुका / जिल्हा / राज्य</th>
-                                <td class="py-3 px-5 text-slate-800">ता. शेवगाव, जि. अहिल्यानगर, महाराष्ट्र</td>
-                            </tr>
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 bg-slate-100/70">LGD कोड (Local Government Directory)</th>
-                                <td class="py-3 px-5 text-slate-800 font-semibold">168712</td>
-                            </tr>
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 bg-slate-100/70">पिन कोड</th>
-                                <td class="py-3 px-5 text-slate-800">४१४५०२ (414502)</td>
-                            </tr>
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 bg-slate-100/70">एकूण क्षेत्रफळ</th>
-                                <td class="py-3 px-5 text-slate-800">२४९ हेक्टर</td>
-                            </tr>
-                            <tr class="hover:bg-white">
-                                <th class="py-3 px-5 font-bold text-slate-700 bg-slate-100/70">कार्यालयीन ईमेल / संपर्क</th>
-                                <td class="py-3 px-5 text-slate-800">gptajnapur@gmail.com | +91 8830453050</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. पदाधिकारी व कर्मचारी (Team) ==================== -->
-    <section id="team" class="py-16 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">नेतृत्व व प्रशासन</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">पदाधिकारी व कर्मचारी</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- कार्ड 1: प्रशासक / सरपंच -->
-                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border-t-4 border-gpSaffron text-center p-6">
-                    <div class="w-28 h-28 mx-auto rounded-full bg-orange-100 border-4 border-gpSaffron flex items-center justify-center text-gpSaffron text-4xl mb-4">
-                        <i class="fa-solid fa-user-tie"></i>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- जनगणना तक्ता -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md">
+                    <div class="bg-gpGreen text-white px-5 py-3 font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-table text-gpGold"></i> संपूर्ण जनगणना तक्ता (२०११)
                     </div>
-                    <span class="inline-block bg-orange-100 text-gpSaffron text-xs font-bold px-3 py-1 rounded-full mb-2">प्रशासक / सरपंच</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">श्रीमती मंगल मनोहर केदार</h4>
-                    <p class="text-xs text-slate-500 mt-2">ग्रामपंचायत कार्यालय ताजनापूर</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="py-2.5 px-4">तपशील</th>
+                                    <th class="py-2.5 px-4">एकूण</th>
+                                    <th class="py-2.5 px-4">पुरुष</th>
+                                    <th class="py-2.5 px-4">स्त्री</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="py-2.5 px-4 font-semibold">एकूण घरे (Houses)</td><td class="py-2.5 px-4">241</td><td class="py-2.5 px-4">-</td><td class="py-2.5 px-4">-</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">लोकसंख्या (Population)</td><td class="py-2.5 px-4 font-bold">1,075</td><td class="py-2.5 px-4">541</td><td class="py-2.5 px-4">534</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">बालके (०-६ वयोगट)</td><td class="py-2.5 px-4">163</td><td class="py-2.5 px-4">92</td><td class="py-2.5 px-4">71</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">अनुसूचित जाती (SC)</td><td class="py-2.5 px-4">283 (26.33%)</td><td class="py-2.5 px-4">141</td><td class="py-2.5 px-4">142</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">अनुसूचित जमाती (ST)</td><td class="py-2.5 px-4">17 (1.58%)</td><td class="py-2.5 px-4">6</td><td class="py-2.5 px-4">11</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">साक्षरता (Literacy)</td><td class="py-2.5 px-4">76.32%</td><td class="py-2.5 px-4">86.41%</td><td class="py-2.5 px-4">66.52%</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">एकूण कामगार (Workers)</td><td class="py-2.5 px-4">543</td><td class="py-2.5 px-4">285</td><td class="py-2.5 px-4">258</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">मुख्य कामगार (Main)</td><td class="py-2.5 px-4">458 (84.35%)</td><td class="py-2.5 px-4">-</td><td class="py-2.5 px-4">-</td></tr>
+                                <tr><td class="py-2.5 px-4 font-semibold">किरकोळ कामगार (Marginal)</td><td class="py-2.5 px-4">85 (15.65%)</td><td class="py-2.5 px-4">35</td><td class="py-2.5 px-4">50</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
-                <!-- कार्ड 2: ग्रामपंचायत अधिकारी (फोटोसह) -->
-                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border-t-4 border-gpGreen text-center p-6">
-                    <div class="w-28 h-28 mx-auto rounded-full border-4 border-gpGreen overflow-hidden mb-4 shadow-md bg-green-100">
-                        <img src="images/officer.jpg" alt="श्री. कैलास भगवान इंगळे - ग्रामपंचायत अधिकारी" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fa-solid fa-user-shield text-gpGreen text-4xl mt-7\'></i>';">
+                <!-- Caste Factor & Work Profile -->
+                <div class="space-y-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h4 class="text-lg font-extrabold text-gpGreen mb-4"><i class="fa-solid fa-chart-simple text-gpSaffron mr-2"></i>प्रवर्ग व साक्षरता प्रमाण</h4>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>एकूण साक्षरता</span><span>७६.३२%</span></div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden"><div class="bg-gpBlue h-full rounded-full" style="width: 76.32%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>मुख्य कामगार (६ महिन्यांपेक्षा जास्त काम)</span><span>८४.३५%</span></div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden"><div class="bg-gpGreen h-full rounded-full" style="width: 84.35%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>अनुसूचित जाती (SC)</span><span>२६.३३% (२८३)</span></div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden"><div class="bg-gpSaffron h-full rounded-full" style="width: 26.33%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>किरकोळ / हंगामी कामगार</span><span>१५.६५% (८५)</span></div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden"><div class="bg-gpGold h-full rounded-full" style="width: 15.65%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>अनुसूचित जमाती (ST)</span><span>१.५८% (१७)</span></div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden"><div class="bg-purple-600 h-full rounded-full" style="width: 5%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+                        <h4 class="text-lg font-extrabold text-slate-800 mb-2"><i class="fa-solid fa-tractor text-gpSaffron mr-2"></i>कामाची रूपरेषा (Work Profile)</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            गावातील एकूण ५४३ कामगारांपैकी <strong>१८८ जण शेतकरी</strong> (मालक किंवा सह-मालक) आहेत, तर <strong>१९६ जण शेतमजूर</strong> म्हणून कार्यरत आहेत.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. स्थान, अंतर व ताजनापूर पाणी प्रकल्प ==================== -->
+    <section id="location" class="py-16 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- स्थान व आसपासची गावे -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-gpGreen mb-4"><i class="fa-solid fa-map-location-dot text-gpSaffron mr-2"></i>स्थान, अंतर व आसपासची गावे</h3>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li><i class="fa-solid fa-location-arrow text-gpGreen mr-2"></i> <strong>शेवगावपासून अंतर:</strong> सुमारे १२ किमी</li>
+                        <li><i class="fa-solid fa-city text-gpGreen mr-2"></i> <strong>अहिल्यानगर जिल्हा मुख्यालयापासून:</strong> पूर्वेकडे अंदाजे ७२ किमी</li>
+                        <li><i class="fa-solid fa-compass text-gpGreen mr-2"></i> <strong>अक्षांश-रेखांश:</strong> 19.4188° N, 75.2187° E</li>
+                        <li><i class="fa-solid fa-envelopes-bulk text-gpGreen mr-2"></i> <strong>टपाल सेवा:</strong> मुख्य पोस्ट कार्यालय शेवगाव (पिनकोड 414502)</li>
+                    </ul>
+                    <div class="mt-5 pt-4 border-t border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-3">आसपासची गावे:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-gpGreen text-xs font-bold px-3 py-1.5 rounded-full">दादेगाव (२ किमी)</span>
+                            <span class="bg-green-100 text-gpGreen text-xs font-bold px-3 py-1.5 rounded-full">ढोरसडे (४ किमी)</span>
+                            <span class="bg-green-100 text-gpGreen text-xs font-bold px-3 py-1.5 rounded-full">एरंडगाव भागवत (७ किमी)</span>
+                            <span class="bg-green-100 text-gpGreen text-xs font-bold px-3 py-1.5 rounded-full">खामगाव (७ किमी)</span>
+                            <span class="bg-green-100 text-gpGreen text-xs font-bold px-3 py-1.5 rounded-full">घोटण (७ किमी)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ताजनापूर पाणी प्रकल्प -->
+                <div class="bg-gradient-to-br from-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-cyan-400/20 text-cyan-200 text-xs font-bold px-3 py-1 rounded-full mb-3">महत्त्वाचा जलसंपदा प्रश्न</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mb-3"><i class="fa-solid fa-water text-cyan-300 mr-2"></i>ताजनापूर पाणी प्रकल्प</h3>
+                        <p class="text-sm sm:text-base text-cyan-50 leading-relaxed mb-6">
+                            शेवगाव तालुक्यातील <strong>२५ गावांना</strong> ताजनापूर पाणी प्रकल्पातील मंजूर <strong>३.८ टीएमसी (TMC)</strong> पाणी व <strong>टप्पा ३ च्या कामासाठी</strong> शेतकरी व ग्रामस्थांकडून आंदोलने व उपोषणाची मागणी सुरू असल्याचे अहवालात नोंदवले आहे.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://bhulekh.mahabhumi.gov.in" target="_blank" class="px-4 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm hover:bg-cyan-50 transition">
+                            <i class="fa-solid fa-map mr-1"></i> ७/१२ व गाव नकाशा
+                        </a>
+                        <a href="https://maps.google.com/?q=19.4188,75.2187" target="_blank" class="px-4 py-2.5 rounded-xl bg-cyan-500 text-white font-bold text-sm hover:bg-cyan-600 transition">
+                            <i class="fa-solid fa-location-dot mr-1"></i> नकाशावर पहा
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ग्रामपंचायत कार्यकारी मंडळ ==================== -->
+    <section id="team" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-gpSaffron font-bold text-sm uppercase">प्रशासन व कर्मचारी</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1">ग्रामपंचायत कार्यकारी मंडळ</h3>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. ग्रामपंचायत अधिकारी -->
+                <div class="bg-slate-50 border-t-4 border-gpGreen rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-28 h-28 mx-auto rounded-full border-4 border-gpGreen overflow-hidden mb-4 bg-green-100 shadow">
+                        <img src="images/officer.jpg" alt="श्री इंगळे कैलाश भगवान" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fa-solid fa-user-shield text-gpGreen text-4xl mt-7\'></i>';">
                     </div>
                     <span class="inline-block bg-green-100 text-gpGreen text-xs font-bold px-3 py-1 rounded-full mb-2">ग्रामपंचायत अधिकारी</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">श्री. कैलास भगवान इंगळे</h4>
-                    <p class="text-xs text-slate-500 mt-2">मो. ८८३०४५३०५०</p>
+                    <h4 class="text-lg font-extrabold text-slate-800">श्री. इंगळे कैलाश भगवान</h4>
+                    <a href="tel:8830453050" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-gpGreen hover:underline">
+                        <i class="fa-solid fa-phone"></i> 8830453050
+                    </a>
                 </div>
 
-                <!-- कार्ड 3: संगणक परिचालक / लिपिक -->
-                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border-t-4 border-gpGold text-center p-6">
-                    <div class="w-28 h-28 mx-auto rounded-full bg-amber-100 border-4 border-gpGold flex items-center justify-center text-amber-600 text-4xl mb-4">
+                <!-- 2. प्रशासक -->
+                <div class="bg-slate-50 border-t-4 border-gpSaffron rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-28 h-28 mx-auto rounded-full border-4 border-gpSaffron bg-orange-100 flex items-center justify-center text-gpSaffron text-4xl mb-4 shadow">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="inline-block bg-orange-100 text-gpSaffron text-xs font-bold px-3 py-1 rounded-full mb-2">प्रशासक</span>
+                    <h4 class="text-lg font-extrabold text-slate-800">श्रीमती मंगल मनोहर केदार</h4>
+                    <p class="text-xs text-slate-500 mt-3">ग्रामपंचायत कार्यालय ताजनापूर</p>
+                </div>
+
+                <!-- 3. संगणक परिचालक -->
+                <div class="bg-slate-50 border-t-4 border-gpGold rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-28 h-28 mx-auto rounded-full border-4 border-gpGold bg-amber-100 flex items-center justify-center text-amber-600 text-4xl mb-4 shadow">
                         <i class="fa-solid fa-laptop-code"></i>
                     </div>
-                    <span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-2">संगणक परिचालक / लिपिक</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">प्रियंका शाहदेव सोनावणे</h4>
-                    <p class="text-xs text-slate-500 mt-2">आपले सरकार सेवा केंद्र</p>
+                    <span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-2">संगणक परिचालक</span>
+                    <h4 class="text-lg font-extrabold text-slate-800">प्रियंका शहादेव सोनावणे</h4>
+                    <p class="text-xs text-slate-500 mt-3">आपले सरकार सेवा केंद्र</p>
                 </div>
 
-                <!-- कार्ड 4: कर्मचारी / पाणीपुरवठा -->
-                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border-t-4 border-blue-600 text-center p-6">
-                    <div class="w-28 h-28 mx-auto rounded-full bg-blue-100 border-4 border-blue-600 flex items-center justify-center text-blue-600 text-4xl mb-4">
+                <!-- 4. शिपाई -->
+                <div class="bg-slate-50 border-t-4 border-slate-600 rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-24 h-24 mx-auto rounded-full border-4 border-slate-500 bg-slate-200 flex items-center justify-center text-slate-700 text-3xl mb-4">
                         <i class="fa-solid fa-user-check"></i>
                     </div>
-                    <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">कर्मचारी / पाणीपुरवठा</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">अंकुश गायकवाड</h4>
-                    <p class="text-xs text-slate-500 mt-2">ग्रामपंचायत कार्यालय ताजनापूर</p>
+                    <span class="inline-block bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full mb-2">शिपाई</span>
+                    <h4 class="text-lg font-extrabold text-slate-800">श्री. शिवाजी बाजीराव गायकवाड</h4>
+                </div>
+
+                <!-- 5. पाणी पुरवठा कर्मचारी -->
+                <div class="bg-slate-50 border-t-4 border-blue-600 rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-24 h-24 mx-auto rounded-full border-4 border-blue-600 bg-blue-100 flex items-center justify-center text-blue-600 text-3xl mb-4">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">पाणी पुरवठा कर्मचारी</span>
+                    <h4 class="text-lg font-extrabold text-slate-800">श्री. अंकुश साहेबराव गायकवाड</h4>
+                </div>
+
+                <!-- 6. रोजगार सेवक -->
+                <div class="bg-slate-50 border-t-4 border-purple-600 rounded-2xl p-6 text-center shadow-sm card-hover">
+                    <div class="w-24 h-24 mx-auto rounded-full border-4 border-purple-600 bg-purple-100 flex items-center justify-center text-purple-600 text-3xl mb-4">
+                        <i class="fa-solid fa-person-digging"></i>
+                    </div>
+                    <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-2">रोजगार सेवक (MGNREGA)</span>
+                    <h4 class="text-lg font-extrabold text-slate-800">श्री. अक्षय अरुण गायकवाड</h4>
+                    <a href="tel:8329953713" class="inline-flex items-center gap-1.5 mt-2 text-sm font-bold text-purple-700 hover:underline">
+                        <i class="fa-solid fa-phone"></i> 8329953713
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 6. ई-ग्रामस्वराज जमा-खर्च (e-GramSwaraj) ==================== -->
-    <section id="egramswaraj" class="py-16 bg-white">
+    <!-- ==================== 8. जमीन, शाळा, अंगणवाडी व निधी खर्च ==================== -->
+    <section id="education" class="py-16 bg-slate-50 border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">आर्थिक पारदर्शकता</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">ई-ग्रामस्वराज जमा-खर्च माहिती</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mb-4"></div>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    ग्रामपंचायत ताजनापूरचे सर्व आर्थिक व्यवहार भारत सरकारच्या अधिकृत <strong>e-GramSwaraj</strong> व <strong>PFMS</strong> पोर्टलद्वारे पारदर्शकपणे केले जातात.
-                </p>
+            <div class="text-center mb-12">
+                <span class="text-gpSaffron font-bold text-sm uppercase">भौगोलिक व सामाजिक माहिती</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1">क्षेत्रफळ, शिक्षण व निधी खर्च</h3>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mt-3"></div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                <div class="bg-green-50 border border-green-200 rounded-2xl p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-12 h-12 rounded-xl bg-gpGreen text-white flex items-center justify-center text-xl"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                        <h4 class="font-extrabold text-slate-800 text-lg">१५ वा वित्त आयोग निधी</h4>
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">बंधीत व अबंधीत निधी अंतर्गत पाणीपुरवठा, स्वच्छता, रस्ते, गटार आणि सार्वजनिक सुविधांची कामे केली जातात. सर्व व्हाउचर ऑनलाइन प्रसिद्ध असतात.</p>
+            <!-- जमीन व क्षेत्रफळ -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                <div class="bg-emerald-600 text-white rounded-2xl p-6 text-center shadow">
+                    <i class="fa-solid fa-earth-asia text-3xl text-amber-200 mb-2"></i>
+                    <div class="text-3xl font-extrabold">५६०.८९ हे.</div>
+                    <div class="text-sm font-medium mt-1">एकूण भौगोलिक क्षेत्र</div>
                 </div>
-                <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-12 h-12 rounded-xl bg-gpSaffron text-white flex items-center justify-center text-xl"><i class="fa-solid fa-coins"></i></div>
-                        <h4 class="font-extrabold text-slate-800 text-lg">स्व-निधी (घरपट्टी व पाणीपट्टी)</h4>
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">गावातील घरपट्टी व पाणीपट्टी वसुलीतून स्ट्रीट लाईट, पाणीपुरवठा दुरुस्ती, कार्यालयीन खर्च आणि तातडीची विकासकामे पार पाडली जातात.</p>
+                <div class="bg-green-700 text-white rounded-2xl p-6 text-center shadow">
+                    <i class="fa-solid fa-seedling text-3xl text-amber-200 mb-2"></i>
+                    <div class="text-3xl font-extrabold">४९० हे.</div>
+                    <div class="text-sm font-medium mt-1">लागवडीलायक क्षेत्र</div>
                 </div>
-                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                        <h4 class="font-extrabold text-slate-800 text-lg">लेखापरीक्षण व पारदर्शकता</h4>
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">ग्रामपंचायतीचे वार्षिक जमा-खर्च पत्रक ग्रामसभेत मंजूर केले जाते व ते शासकीय पोर्टलवर कोणत्याही नागरिकाला पाहता येते.</p>
+                <div class="bg-amber-600 text-white rounded-2xl p-6 text-center shadow">
+                    <i class="fa-solid fa-address-book text-3xl text-white mb-2"></i>
+                    <div class="text-3xl font-extrabold">२७०</div>
+                    <div class="text-sm font-medium mt-1">एकूण जमीन खातेदार संख्या</div>
                 </div>
             </div>
 
-            <!-- अधिकृत लिंक बॉक्स -->
-            <div class="bg-gradient-to-r from-gpGreen to-emerald-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
-                <div>
-                    <h4 class="text-xl font-extrabold mb-2"><i class="fa-solid fa-globe text-gpGold mr-2"></i>थेट ई-ग्रामस्वराज पोर्टलवर जमा-खर्च पहा</h4>
-                    <p class="text-green-100 text-sm">पोर्टलवर गेल्यानंतर राज्य: <strong>Maharashtra</strong> → जिल्हा परिषद: <strong>Ahmednagar</strong> → पंचायत समिती: <strong>Shevgaon</strong> → ग्रामपंचायत: <strong>Tajanapur (168712)</strong> निवडा.</p>
+            <!-- शाळा व अंगणवाडी -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-extrabold text-gpGreen text-lg mb-2"><i class="fa-solid fa-school mr-2 text-gpSaffron"></i>जि.प. शाळा गावठाण</h4>
+                    <div class="text-2xl font-extrabold text-slate-800 mb-2">एकूण विद्यार्थी: ६७</div>
+                    <div class="flex gap-3 text-sm font-bold">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">मुले: ३२</span>
+                        <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full">मुली: ३५</span>
+                    </div>
                 </div>
-                <a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-6 py-3.5 rounded-xl bg-gpGold hover:bg-amber-400 text-slate-900 font-bold text-sm shadow transition flex items-center gap-2">
-                    e-GramSwaraj उघडा <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-extrabold text-gpGreen text-lg mb-2"><i class="fa-solid fa-children mr-2 text-gpSaffron"></i>गावठाण अंगणवाडी</h4>
+                    <div class="text-2xl font-extrabold text-slate-800 mb-2">एकूण संख्या: ४२</div>
+                    <div class="flex gap-3 text-sm font-bold">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">मुले: २४</span>
+                        <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full">मुली: १८</span>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-extrabold text-gpGreen text-lg mb-2"><i class="fa-solid fa-child-reaching mr-2 text-gpSaffron"></i>बलिया वस्ती अंगणवाडी</h4>
+                    <div class="text-2xl font-extrabold text-slate-800 mb-2">एकूण संख्या: ४५</div>
+                    <div class="flex gap-3 text-sm font-bold">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">मुले: २७</span>
+                        <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full">मुली: १८</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- निधी खर्च व कर खातेदार -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h4 class="text-lg font-extrabold text-gpGreen mb-4"><i class="fa-solid fa-hand-holding-dollar text-gpSaffron mr-2"></i>ग्रामपंचायत उत्पन्नाचे राखीव खर्च</h4>
+                    <ul class="space-y-3 text-sm font-bold text-slate-700">
+                        <li class="flex justify-between items-center bg-blue-50 p-3 rounded-xl"><span>५% दिव्यांग कल्याण निधी</span><span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs">एकूण दिव्यांग: १२</span></li>
+                        <li class="flex justify-between items-center bg-pink-50 p-3 rounded-xl"><span>१०% महिला व बाल कल्याण निधी</span><span class="bg-pink-600 text-white px-3 py-1 rounded-full text-xs">राखीव तरतूद</span></li>
+                        <li class="flex justify-between items-center bg-orange-50 p-3 rounded-xl"><span>१५% मागासवर्गीय कल्याण निधी</span><span class="bg-gpSaffron text-white px-3 py-1 rounded-full text-xs">राखीव तरतूद</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-center gap-4">
+                    <h4 class="text-lg font-extrabold text-gpGreen"><i class="fa-solid fa-receipt text-gpSaffron mr-2"></i>पाणीपट्टी व घरपट्टी खातेदार</h4>
+                    <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <div class="font-extrabold text-slate-800">पाणी पुरवठा खातेदार</div>
+                            <div class="text-xs text-slate-600">वार्षिक दर: ₹१,२०० प्रति वर्ष</div>
+                        </div>
+                        <div class="text-3xl font-extrabold text-cyan-700">११२</div>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <div class="font-extrabold text-slate-800">एकूण घरपट्टी खातेदार</div>
+                            <div class="text-xs text-slate-600">मालमत्ता कर नमुना ८ नोंदी</div>
+                        </div>
+                        <div class="text-3xl font-extrabold text-gpGreen">३१९</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. शासकीय पोर्टल्स ==================== -->
+    <section id="portals" class="py-16 bg-gpGreen text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <span class="text-gpGold font-bold text-sm uppercase">थेट दुवे</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold mt-1">महत्त्वाची शासकीय संकेतस्थळे</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <a href="https://egramswaraj.gov.in/" target="_blank" class="bg-white text-slate-800 rounded-2xl p-5 text-center hover:bg-amber-50 transition shadow-lg">
+                    <i class="fa-solid fa-file-invoice-dollar text-3xl text-gpGreen mb-2"></i>
+                    <h4 class="font-extrabold text-sm">ई-ग्रामस्वराज</h4>
+                    <p class="text-xs text-slate-500 mt-1">जमा-खर्च व लेखा</p>
+                </a>
+                <a href="https://nrega.nic.in/" target="_blank" class="bg-white text-slate-800 rounded-2xl p-5 text-center hover:bg-amber-50 transition shadow-lg">
+                    <i class="fa-solid fa-person-digging text-3xl text-gpSaffron mb-2"></i>
+                    <h4 class="font-extrabold text-sm">VBGRAMG / MGNREGA</h4>
+                    <p class="text-xs text-slate-500 mt-1">ग्रामरोजगार माहिती</p>
+                </a>
+                <a href="https://crsorgi.gov.in/" target="_blank" class="bg-white text-slate-800 rounded-2xl p-5 text-center hover:bg-amber-50 transition shadow-lg">
+                    <i class="fa-solid fa-baby text-3xl text-blue-600 mb-2"></i>
+                    <h4 class="font-extrabold text-sm">Civil Registration (CRS)</h4>
+                    <p class="text-xs text-slate-500 mt-1">जन्म व मृत्यू नोंदणी</p>
+                </a>
+                <a href="https://bhulekh.mahabhumi.gov.in" target="_blank" class="bg-white text-slate-800 rounded-2xl p-5 text-center hover:bg-amber-50 transition shadow-lg">
+                    <i class="fa-solid fa-map text-3xl text-emerald-600 mb-2"></i>
+                    <h4 class="font-extrabold text-sm">महाभूलेख (७/१२)</h4>
+                    <p class="text-xs text-slate-500 mt-1">भूमी अभिलेख व नकाशा</p>
+                </a>
+                <a href="https://maps.google.com/?q=19.4188,75.2187" target="_blank" class="bg-white text-slate-800 rounded-2xl p-5 text-center hover:bg-amber-50 transition shadow-lg">
+                    <i class="fa-solid fa-location-dot text-3xl text-red-600 mb-2"></i>
+                    <h4 class="font-extrabold text-sm">Google Maps</h4>
+                    <p class="text-xs text-slate-500 mt-1">ताजनापूर लोकेशन</p>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 7. माहिती अधिकार कायदा (RTI) ==================== -->
-    <section id="rti" class="py-16 bg-slate-50 border-y border-slate-200">
+    <!-- ==================== 10. माहिती अधिकार व नागरिकांची सनद ==================== -->
+    <section id="rti-charter" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">पारदर्शक प्रशासन</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">माहिती अधिकार कायदा, २००५ (कलम ४(१)(ब))</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mb-4"></div>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    माहिती अधिकार अधिनियम २००५ अंतर्गत ग्रामपंचायतीने स्वयंस्फूर्तीने प्रसिद्ध केलेली माहिती व संबंधित अधिकाऱ्यांचा तपशील.
-                </p>
+            <div class="text-center mb-10">
+                <span class="text-gpSaffron font-bold text-sm uppercase">पारदर्शक प्रशासन</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1">माहिती अधिकार (२००५) व नागरिकांची सनद</h3>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mt-3"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div class="bg-white rounded-2xl border-l-4 border-gpGreen shadow-sm p-6">
-                    <span class="inline-block bg-green-100 text-gpGreen text-xs font-bold px-3 py-1 rounded-full mb-3">जनमाहिती अधिकारी (PIO)</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">श्री. कैलास भगवान इंगळे</h4>
-                    <p class="text-sm text-slate-600 mt-1">ग्रामपंचायत अधिकारी, ग्रामपंचायत कार्यालय ताजनापूर</p>
-                    <p class="text-sm text-slate-600 mt-1"><i class="fa-solid fa-phone text-gpGreen mr-1"></i> +91 8830453050</p>
-                </div>
-                <div class="bg-white rounded-2xl border-l-4 border-gpSaffron shadow-sm p-6">
-                    <span class="inline-block bg-orange-100 text-gpSaffron text-xs font-bold px-3 py-1 rounded-full mb-3">प्रथम अपिलीय अधिकारी</span>
-                    <h4 class="text-lg font-extrabold text-slate-800">मा. गट विकास अधिकारी (BDO)</h4>
-                    <p class="text-sm text-slate-600 mt-1">पंचायत समिती शेवगाव, जि. अहिल्यानगर</p>
-                    <p class="text-sm text-slate-600 mt-1"><i class="fa-solid fa-location-dot text-gpSaffron mr-1"></i> ता. शेवगाव, जि. अहिल्यानगर</p>
-                </div>
+            <!-- टॅब बटणे -->
+            <div class="flex justify-center gap-3 mb-8">
+                <button onclick="switchTab('rti-tab')" id="btn-rti" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gpGreen text-white shadow">माहिती अधिकार (RTI 2005)</button>
+                <button onclick="switchTab('charter-tab')" id="btn-charter" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300">नागरिकांची सनद</button>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                <div class="bg-slate-800 text-white px-6 py-3 font-bold text-sm sm:text-base">
-                    कलम ४(१)(ब) अंतर्गत कार्यालयात उपलब्ध असलेली प्रसिद्ध माहिती (१७ बाबींचा गोषवारा)
+            <!-- RTI Tab -->
+            <div id="rti-tab" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white p-5 rounded-xl border-l-4 border-gpGreen">
+                        <div class="text-xs font-bold text-gpGreen mb-1">जनमाहिती अधिकारी (PIO)</div>
+                        <div class="text-lg font-extrabold">श्री. इंगळे कैलाश भगवान</div>
+                        <div class="text-sm text-slate-600">ग्रामपंचायत अधिकारी, ताजनापूर | मो. 8830453050</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border-l-4 border-gpSaffron">
+                        <div class="text-xs font-bold text-gpSaffron mb-1">प्रथम अपिलीय अधिकारी</div>
+                        <div class="text-lg font-extrabold">मा. गट विकास अधिकारी (BDO)</div>
+                        <div class="text-sm text-slate-600">पंचायत समिती शेवगाव, जि. अहिल्यानगर</div>
+                    </div>
                 </div>
-                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-                    <ul class="space-y-2.5">
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> ग्रामपंचायत रचना, कार्ये आणि कर्तव्ये (महाराष्ट्र ग्रामपंचायत अधिनियम).</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> सरपंच, उपसरपंच, सदस्य व कर्मचाऱ्यांचे अधिकार व जबाबदाऱ्या.</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> ग्रामसभा व मासिक सभांचे इतिवृत्त आणि निर्णय प्रक्रिया.</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> ग्रामपंचायतीचे वार्षिक अंदाजपत्रक व जमा-खर्च पत्रके.</li>
-                    </ul>
-                    <ul class="space-y-2.5">
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> १५ वा वित्त आयोग, मनरेगा व इतर योजनांच्या लाभार्थ्यांच्या याद्या.</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> मालमत्ता कर (नमुना ८) व पाणीपट्टी आकारणीचे दरपत्रक.</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> निविदा सूचना व पूर्ण झालेल्या विकासकामांची माहिती.</li>
-                        <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> माहिती मिळवण्यासाठी कार्यालयीन वेळेत विहित नमुन्यात (रु. १० कोर्ट फी स्टॅम्पसह) अर्ज करावा.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 8. नागरिकांची सनद (Citizen's Charter) ==================== -->
-    <section id="charter" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">लोकसेवा हक्क कायदा</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">नागरिकांची सनद (Citizen's Charter)</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full mb-4"></div>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    ग्रामपंचायत कार्यालयामार्फत नागरिकांना दिल्या जाणाऱ्या सेवा व त्यासाठी निश्चित केलेली कालमर्यादा खालीलप्रमाणे आहे.
-                </p>
+                <h4 class="font-extrabold text-slate-800 mb-3">अर्ज करण्याची पद्धत व अपील माहिती:</h4>
+                <ul class="space-y-2 text-sm text-slate-700">
+                    <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> विहित नमुन्यात अर्ज लिहून त्यावर <strong>रु. १० चा कोर्ट फी स्टॅम्प</strong> लावून जनमाहिती अधिकाऱ्यांकडे जमा करावा (दारिद्र्यरेषेखालील अर्जदारांना शुल्क माफ).</li>
+                    <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> सर्वसाधारण माहिती <strong>३० दिवसांच्या आत</strong>, तर जीवित व स्वातंत्र्याशी संबंधित माहिती ४८ तासांच्या आत देणे बंधनकारक आहे.</li>
+                    <li><i class="fa-solid fa-check text-gpGreen mr-2"></i> वेळेत माहिती न मिळाल्यास किंवा असमाधानी असल्यास पुढील <strong>३० दिवसांच्या आत</strong> प्रथम अपिलीय अधिकाऱ्यांकडे अपील करता येते.</li>
+                </ul>
             </div>
 
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md">
+            <!-- Charter Tab -->
+            <div id="charter-tab" class="hidden bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
                         <thead class="bg-gpGreen text-white">
-                            <tr>
-                                <th class="py-3.5 px-4 font-bold">अ.क्र.</th>
-                                <th class="py-3.5 px-4 font-bold">सेवेचे नाव</th>
-                                <th class="py-3.5 px-4 font-bold">कमाल कालमर्यादा</th>
-                                <th class="py-3.5 px-4 font-bold">जबाबदार अधिकारी</th>
-                            </tr>
+                            <tr><th class="py-3 px-4">सेवेचे नाव</th><th class="py-3 px-4">कमाल कालावधी</th><th class="py-3 px-4">जबाबदार अधिकारी</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-200">
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">१</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">जन्म नोंदणी दाखला</td>
-                                <td class="py-3 px-4">७ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">२</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">मृत्यू नोंदणी दाखला</td>
-                                <td class="py-3 px-4">७ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">३</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">विवाह नोंदणी प्रमाणपत्र</td>
-                                <td class="py-3 px-4">१० कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">४</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">रहिवासी दाखला</td>
-                                <td class="py-3 px-4">३ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">५</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">नमुना ८ उतारा (मालमत्ता नोंद)</td>
-                                <td class="py-3 px-4">३ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">६</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">दारिद्र्यरेषेखालील (BPL) दाखला</td>
-                                <td class="py-3 px-4">५ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">७</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">थकबाकी नसल्याचा दाखला (No Dues)</td>
-                                <td class="py-3 px-4">३ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत अधिकारी</td>
-                            </tr>
-                            <tr class="hover:bg-green-50/50">
-                                <td class="py-3 px-4 font-semibold">८</td>
-                                <td class="py-3 px-4 font-semibold text-slate-800">पाणीपुरवठा व स्ट्रीट लाईट तक्रार निवारण</td>
-                                <td class="py-3 px-4">३ ते ७ कार्यदिवस</td>
-                                <td class="py-3 px-4">ग्रामपंचायत कार्यालय</td>
-                            </tr>
+                            <tr><td class="py-3 px-4 font-bold">जन्म / मृत्यू नोंदणी दाखला</td><td class="py-3 px-4">७ कार्यदिवस</td><td class="py-3 px-4">ग्रामपंचायत अधिकारी</td></tr>
+                            <tr><td class="py-3 px-4 font-bold">विवाह नोंदणी प्रमाणपत्र</td><td class="py-3 px-4">१० कार्यदिवस</td><td class="py-3 px-4">ग्रामपंचायत अधिकारी</td></tr>
+                            <tr><td class="py-3 px-4 font-bold">रहिवासी दाखला व नमुना ८ उतारा</td><td class="py-3 px-4">३ कार्यदिवस</td><td class="py-3 px-4">ग्रामपंचायत अधिकारी</td></tr>
+                            <tr><td class="py-3 px-4 font-bold">थकबाकी नसल्याचा दाखला (No Dues)</td><td class="py-3 px-4">३ कार्यदिवस</td><td class="py-3 px-4">ग्रामपंचायत अधिकारी</td></tr>
+                            <tr><td class="py-3 px-4 font-bold">पाणीपुरवठा / स्ट्रीट लाईट तक्रार</td><td class="py-3 px-4">३ ते ७ कार्यदिवस</td><td class="py-3 px-4">ग्रामपंचायत कार्यालय</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -490,91 +552,116 @@
         </div>
     </section>
 
-    <!-- ==================== 9. शासकीय योजना व ऑनलाइन सेवा ==================== -->
-    <section id="schemes" class="py-16 bg-slate-50 border-t border-slate-200">
+    <!-- ==================== 11. आयुष्मान भारत व आरोग्य विभाग (उपकेंद्र बोडखे) ==================== -->
+    <section id="health" class="py-16 bg-emerald-50 border-t border-emerald-200">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">ग्रामविकास</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">शासकीय योजना व विकासकामे</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full"></div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white border border-green-200 rounded-2xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-gpGreen text-white flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-broom"></i></div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-1">स्वच्छ भारत मिशन</h4>
-                    <p class="text-sm text-slate-600">ओला व सुका कचरा संकलन, कचराकुंड्या बसवणे व प्लास्टिक मुक्त गाव अभियान.</p>
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-md border-l-8 border-emerald-600 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">आरोग्य विभाग • उपकेंद्र बोडखे</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2"><i class="fa-solid fa-heart-pulse text-red-600 mr-2"></i>आयुष्मान भारत कार्ड (PM-JAY)</h3>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                        पात्र कुटुंबांना दरवर्षी <strong>₹५ लाखांपर्यंत मोफत उपचाराची</strong> सुविधा देणारे आयुष्मान भारत कार्ड काढण्यासाठी आणि लसीकरण, माता-बाल आरोग्य व प्राथमिक उपचारांसाठी <strong>आरोग्य विभाग उपकेंद्र बोडखे</strong> किंवा आपले सरकार सेवा केंद्राशी संपर्क साधा.
+                    </p>
                 </div>
-                <div class="bg-white border border-orange-200 rounded-2xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-gpSaffron text-white flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-house-chimney"></i></div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-1">प्रधानमंत्री आवास योजना</h4>
-                    <p class="text-sm text-slate-600">पात्र गरजू कुटुंबांना पक्के घरकुल व वेळेत हप्ते वितरण.</p>
-                </div>
-                <div class="bg-white border border-amber-200 rounded-2xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-gpGold text-slate-900 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-trowel-bricks"></i></div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-1">१५ वा वित्त आयोग</h4>
-                    <p class="text-sm text-slate-600">सिमेंट रस्ते, गटार बांधकाम, पाणीपुरवठा आणि शाळा साहित्य व दुरुस्ती.</p>
-                </div>
-                <div class="bg-white border border-blue-200 rounded-2xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-wifi"></i></div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-1">डिजिटल ग्रामपंचायत</h4>
-                    <p class="text-sm text-slate-600">ऑनलाइन दाखले, संगणकीकृत नमुना ८ नोंदी व पारदर्शक कर वसुली.</p>
+                <div class="shrink-0">
+                    <a href="https://beneficiary.nha.gov.in/" target="_blank" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-id-card"></i> आयुष्मान पोर्टल पहा
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-16 bg-green-900 text-white">
+    <!-- ==================== 12. फोटो गॅलरी ==================== -->
+    <section id="gallery" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpGold font-bold text-sm tracking-wider uppercase">नागरिकांसाठी सेवा</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 mb-4">ऑनलाइन सेवा व आवश्यक दाखले</h3>
-                <div class="w-24 h-1.5 bg-gpGold mx-auto rounded-full"></div>
+            <div class="text-center mb-10">
+                <span class="text-gpSaffron font-bold text-sm uppercase">विकासकामांची क्षणचित्रे</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1">फोटो गॅलरी</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-baby text-gpGreen mr-2"></i>जन्म दाखला</h4><p class="text-sm text-slate-600 mb-4">बाळाच्या जन्माची नोंदणी व अधिकृत प्रमाणपत्र.</p></div>
-                    <button onclick="openServiceModal('जन्म दाखला', 'आवश्यक कागदपत्रे: रुग्णालयाचा दाखला, पालकांचे ओळखपत्र व रेशन कार्ड. ग्रामपंचायत कार्यालयात किंवा आपले सरकार पोर्टलवर अर्ज करा.')" class="w-full py-2 rounded-xl bg-gpGreen text-white font-semibold text-sm">माहिती पहा</button>
-                </div>
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-file-medical text-slate-700 mr-2"></i>मृत्यू दाखला</h4><p class="text-sm text-slate-600 mb-4">मृत्यूची अधिकृत नोंद व प्रमाणपत्र.</p></div>
-                    <button onclick="openServiceModal('मृत्यू दाखला', 'आवश्यक कागदपत्रे: वैद्यकीय प्रमाणपत्र (असल्यास), मृत व्यक्तीचे ओळखपत्र व अर्जदाराचे ओळखपत्र.')" class="w-full py-2 rounded-xl bg-gpGreen text-white font-semibold text-sm">माहिती पहा</button>
-                </div>
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-ring text-gpSaffron mr-2"></i>विवाह नोंदणी प्रमाणपत्र</h4><p class="text-sm text-slate-600 mb-4">शासनमान्य विवाह नोंदणी दाखला.</p></div>
-                    <button onclick="openServiceModal('विवाह नोंदणी प्रमाणपत्र', 'आवश्यक कागदपत्रे: लग्नपत्रिका, वधू-वराचे वयाचा पुरावा, पासपोर्ट फोटो आणि ३ साक्षीदार.')" class="w-full py-2 rounded-xl bg-gpGreen text-white font-semibold text-sm">माहिती पहा</button>
-                </div>
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-id-card text-blue-600 mr-2"></i>रहिवासी दाखला</h4><p class="text-sm text-slate-600 mb-4">कायमस्वरूपी वास्तव्याचा अधिकृत दाखला.</p></div>
-                    <button onclick="openServiceModal('रहिवासी दाखला', 'आवश्यक कागदपत्रे: ओळखपत्र, रेशन कार्ड आणि चालू घरपट्टी भरल्याची पावती.')" class="w-full py-2 rounded-xl bg-gpGreen text-white font-semibold text-sm">माहिती पहा</button>
-                </div>
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-file-lines text-amber-600 mr-2"></i>नमुना ८ उतारा</h4><p class="text-sm text-slate-600 mb-4">मालमत्ता व घर जागेचा अधिकृत उतारा.</p></div>
-                    <button onclick="openServiceModal('नमुना ८ उतारा', 'आवश्यक कागदपत्रे: मालमत्ता क्रमांक, मालकाचे ओळखपत्र आणि थकबाकी नसल्याची पावती.')" class="w-full py-2 rounded-xl bg-gpGreen text-white font-semibold text-sm">माहिती पहा</button>
-                </div>
-                <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
-                    <div><h4 class="text-lg font-bold mb-2"><i class="fa-solid fa-indian-rupee-sign text-emerald-600 mr-2"></i>घरपट्टी / पाणीपट्टी</h4><p class="text-sm text-slate-600 mb-4">वेळेत कर भरणा करून पावती प्राप्त करा.</p></div>
-                    <button onclick="openServiceModal('घरपट्टी / पाणीपट्टी भरणा', 'आपली चालू वर्षाची घरपट्टी व पाणीपट्टी ग्रामपंचायत कार्यालयात भरून संगणकीकृत पावती प्राप्त करा.')" class="w-full py-2 rounded-xl bg-gpSaffron text-white font-semibold text-sm">भरणा माहिती पहा</button>
-                </div>
+                <div class="rounded-2xl overflow-hidden shadow border border-slate-200"><img src="images/work1.jpg" alt="कचराकुंडी १" class="w-full h-52 object-cover"><div class="p-3 text-sm font-bold text-slate-700">सार्वजनिक ओला-सुका कचराकुंडी स्थापना</div></div>
+                <div class="rounded-2xl overflow-hidden shadow border border-slate-200"><img src="images/work2.jpg" alt="कचराकुंडी २" class="w-full h-52 object-cover"><div class="p-3 text-sm font-bold text-slate-700">स्वच्छ भारत मिशन अंतर्गत कचराकुंड्या</div></div>
+                <div class="rounded-2xl overflow-hidden shadow border border-slate-200"><img src="images/work3.jpg" alt="कचराकुंडी ३" class="w-full h-52 object-cover"><div class="p-3 text-sm font-bold text-slate-700">ताजनापूर परिसरात कचराकुंडी</div></div>
+                <div class="rounded-2xl overflow-hidden shadow border border-slate-200"><img src="images/work4.jpg" alt="अहुजा स्पीकर" class="w-full h-52 object-cover"><div class="p-3 text-sm font-bold text-slate-700">ध्वनिक्षेपक (Ahuja PA System) वितरण</div></div>
+                <div class="rounded-2xl overflow-hidden shadow border border-slate-200"><img src="images/work5.jpg" alt="स्टील कपाट" class="w-full h-52 object-cover"><div class="p-3 text-sm font-bold text-slate-700">जि.प. शाळेसाठी स्टील कपाट प्रदान</div></div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 10. फोटो गॅलरी (तुमच्या अपलोड केलेल्या फोटोंसह) ==================== -->
-    <section id="gallery" class="py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gpSaffron font-bold text-sm tracking-wider uppercase">विकासकामांची क्षणचित्रे</span>
-                <h3 class="text-2xl sm:text-4xl font-extrabold text-gpGreen mt-1 mb-4">फोटो गॅलरी</h3>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-gpGreen via-gpGold to-gpSaffron mx-auto rounded-full"></div>
+    <!-- ==================== 13. संपर्क व तक्रार नोंदणी ==================== -->
+    <section id="contact" class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-gpGreen">संपर्क साधा</h3>
+                <p class="text-sm text-slate-600">ग्रामपंचायत कार्यालय ताजनापूर, ता. शेवगाव, जि. अहिल्यानगर, पिनकोड 414502</p>
+                <p class="text-sm font-bold"><i class="fa-solid fa-phone text-gpGreen mr-2"></i> ग्रामपंचायत अधिकारी: <a href="tel:8830453050" class="text-gpGreen hover:underline">8830453050</a></p>
+                <p class="text-sm font-bold"><i class="fa-solid fa-phone text-gpSaffron mr-2"></i> रोजगार सेवक: <a href="tel:8329953713" class="text-gpSaffron hover:underline">8329953713</a></p>
+                <p class="text-sm font-bold"><i class="fa-solid fa-envelope text-blue-600 mr-2"></i> ईमेल: gptajnapur@gmail.com</p>
             </div>
+            <form id="contact-form" class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                <h4 class="font-extrabold text-lg text-gpGreen">तक्रार किंवा सूचना नोंदवा</h4>
+                <input type="text" required placeholder="तुमचे पूर्ण नाव" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-gpGreen">
+                <input type="tel" required placeholder="मोबाईल नंबर" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-gpGreen">
+                <textarea rows="3" required placeholder="तुमचा संदेश / तक्रार सविस्तर लिहा..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-gpGreen"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gpSaffron hover:bg-orange-700 text-white font-bold text-sm transition">संदेश पाठवा</button>
+                <div id="form-msg" class="hidden text-sm font-bold text-gpGreen bg-green-50 p-3 rounded-xl border border-green-200">धन्यवाद! तुमची तक्रार/सूचना नोंदवली गेली आहे.</div>
+            </form>
+        </div>
+    </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- फोटो 1 -->
-                <div class="group rounded-2xl overflow-hidden shadow-md bg-white border border-slate-200">
-                    <div class="h-56 overflow-hidden bg-slate-200">
-                        <img src="images/work1.jpg" alt="ओला व सुका कचराकुंडी वितरण - शेवगाव-ताजनापूर रोड" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-xs font-bold text-gpGreen bg-green-100 px-2.5 py-0.5 rounded-full">११ डिसेंबर २०२६</span>
-                        <h4 class="font-bold text-slate-800 mt-2">सार्वजनिक कचराकुंडी बसवणे (शेवगाव-ताजनापूर रोड)</h4>
-                        <p class="text-xs text-slate-500 mt-1">स्वच्छ भारत मिशन अंतर्गत ओला व सुका कचराकुंड्यांची स्थापना
+    <!-- फूटर -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs sm:text-sm border-t-4 border-gpGold">
+        © 2026 ग्रामपंचायत कार्यालय ताजनापूर, ता. शेवगाव, जि. अहिल्यानगर (414502). सर्व हक्क राखीव.
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // लाईव्ह दिनांक व वेळ
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('live-datetime').innerHTML = `<i class="fa-regular fa-clock text-gpGold mr-1"></i> ${now.toLocaleString('mr-IN', options)}`;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // अभ्यागत संख्या (Visitor Counter)
+        let visits = localStorage.getItem('tajnapur_visits');
+        visits = visits ? parseInt(visits) + 1 : 1249;
+        localStorage.setItem('tajnapur_visits', visits);
+        document.getElementById('visitor-count').textContent = visits;
+
+        // मोबाईल मेनू
+        document.getElementById('mobile-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }));
+
+        // RTI आणि नागरिकांची सनद टॅब्स
+        function switchTab(tabId) {
+            document.getElementById('rti-tab').classList.add('hidden');
+            document.getElementById('charter-tab').classList.add('hidden');
+            document.getElementById('btn-rti').className = 'px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300';
+            document.getElementById('btn-charter').className = 'px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300';
+
+            document.getElementById(tabId).classList.remove('hidden');
+            if (tabId === 'rti-tab') {
+                document.getElementById('btn-rti').className = 'px-5 py-2.5 rounded-xl font-bold text-sm bg-gpGreen text-white shadow';
+            } else {
+                document.getElementById('btn-charter').className = 'px-5 py-2.5 rounded-xl font-bold text-sm bg-gpGreen text-white shadow';
+            }
+        }
+
+        // संपर्क फॉर्म
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-msg').classList.remove('hidden');
+            this.reset();
+            setTimeout(() => document.getElementById('form-msg').classList.add('hidden'), 5000);
+        });
+    </script>
+</body>
+</html>
